@@ -588,12 +588,41 @@
     }
 
     .glass {
+      position: relative;
+      overflow: hidden;
       padding: 28px;
       border-radius: var(--radius);
       border: 1px solid var(--line);
-      background: var(--panel);
+      background:
+        linear-gradient(160deg, rgba(19, 18, 47, 0.82), rgba(11, 24, 42, 0.78)),
+        var(--panel);
       box-shadow: var(--shadow);
       backdrop-filter: blur(18px);
+    }
+
+    .glass::before,
+    .glass::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .glass::before {
+      inset: 0;
+      background:
+        linear-gradient(130deg, rgba(116, 216, 255, 0.08), transparent 26%),
+        radial-gradient(circle at 85% 16%, rgba(255, 111, 145, 0.12), transparent 20%);
+    }
+
+    .glass::after {
+      width: 180px;
+      height: 180px;
+      right: -40px;
+      bottom: -56px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(138, 125, 255, 0.14), rgba(255, 184, 106, 0.06));
+      transform: rotate(28deg);
+      opacity: 0.75;
     }
 
     .section-head {
@@ -607,6 +636,7 @@
     .section-head h2 {
       margin: 14px 0 0;
       font-size: clamp(2rem, 4vw, 3.3rem);
+      text-shadow: 0 8px 30px rgba(116, 216, 255, 0.08);
     }
 
     .section-head p {
@@ -643,10 +673,12 @@
     }
 
     .mini-panel {
+      position: relative;
       padding: 20px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.04);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
       border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .mini-panel h3 {
@@ -713,7 +745,8 @@
       position: relative;
       padding: 22px;
       border-radius: 24px;
-      background: var(--panel-strong);
+      background:
+        linear-gradient(180deg, rgba(24, 28, 63, 0.94), rgba(12, 20, 40, 0.92));
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: var(--shadow);
       transition: transform 220ms ease, border-color 220ms ease;
@@ -723,8 +756,12 @@
     .project-card:hover,
     .achievement-card:hover,
     .contact-card:hover {
-      transform: translateY(-4px) rotateX(4deg);
+      transform: translateY(-6px) rotateX(6deg) rotateY(-3deg);
       border-color: rgba(138, 231, 255, 0.26);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.34),
+        0 0 0 1px rgba(116, 216, 255, 0.08),
+        0 0 40px rgba(255, 111, 145, 0.12);
     }
 
     .xp-head,
@@ -809,6 +846,85 @@
       pointer-events: none;
     }
 
+    .xp-card::after,
+    .achievement-card::after,
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      right: -14px;
+      top: -14px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 111, 145, 0.16), transparent 66%);
+      pointer-events: none;
+    }
+
+    .project-shell,
+    .achievement-shell,
+    .contact-shell {
+      position: relative;
+    }
+
+    .project-shell::before,
+    .achievement-shell::before,
+    .contact-shell::before {
+      content: "";
+      position: absolute;
+      inset: -20px -12px auto auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform: rotate(24deg);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .project-shell::after,
+    .achievement-shell::after,
+    .contact-shell::after {
+      content: "";
+      position: absolute;
+      inset: auto auto -36px -28px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(116, 216, 255, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+
+    .project-shell::before {
+      background: linear-gradient(145deg, rgba(116, 216, 255, 0.08), rgba(138, 125, 255, 0.04));
+    }
+
+    .achievement-shell::before {
+      background: linear-gradient(145deg, rgba(255, 111, 145, 0.08), rgba(255, 184, 106, 0.04));
+    }
+
+    .contact-shell::before {
+      background: linear-gradient(145deg, rgba(51, 240, 210, 0.08), rgba(116, 216, 255, 0.04));
+    }
+
+    .deck-lights {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .deck-lights span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .deck-lights span:nth-child(1) { color: var(--cyan); background: var(--cyan); }
+    .deck-lights span:nth-child(2) { color: var(--coral); background: var(--coral); }
+    .deck-lights span:nth-child(3) { color: var(--amber); background: var(--amber); }
+    .deck-lights span:nth-child(4) { color: var(--violet); background: var(--violet); }
+
     .project-points {
       margin-top: 14px;
       display: grid;
@@ -841,10 +957,418 @@
     }
 
     footer {
-      padding: 34px 0 10px;
+      position: relative;
+      margin-top: 26px;
+      padding: 44px 24px 26px;
       text-align: center;
       color: var(--muted);
       font-size: 0.92rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      background:
+        linear-gradient(160deg, rgba(24, 16, 52, 0.88), rgba(9, 21, 39, 0.9));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    footer::before,
+    footer::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    footer::before {
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 111, 145, 0.14), transparent 22%),
+        radial-gradient(circle at 82% 18%, rgba(116, 216, 255, 0.16), transparent 22%),
+        radial-gradient(circle at 50% 110%, rgba(255, 184, 106, 0.14), transparent 34%);
+    }
+
+    footer::after {
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      bottom: -100px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, rgba(138, 125, 255, 0.18), rgba(51, 240, 210, 0.04));
+      transform: rotate(34deg);
+    }
+
+    .footer-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .footer-copy {
+      text-align: left;
+    }
+
+    .footer-copy h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+
+    .footer-copy p {
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .footer-scene {
+      position: relative;
+      min-height: 180px;
+      perspective: 1200px;
+    }
+
+    .footer-orbit,
+    .footer-cube,
+    .footer-ring,
+    .footer-diamond {
+      position: absolute;
+    }
+
+    .footer-orbit {
+      width: 180px;
+      height: 180px;
+      right: 30px;
+      top: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(116, 216, 255, 0.18);
+      animation: spin 14s linear infinite;
+    }
+
+    .footer-ring {
+      width: 120px;
+      height: 120px;
+      right: 58px;
+      top: 32px;
+      border-radius: 50%;
+      border: 14px solid rgba(255, 111, 145, 0.12);
+    }
+
+    .footer-cube {
+      width: 108px;
+      height: 108px;
+      left: 40px;
+      top: 34px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(116, 216, 255, 0.24), rgba(138, 125, 255, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transform: rotateX(62deg) rotateZ(28deg);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.26);
+    }
+
+    .footer-diamond {
+      width: 82px;
+      height: 82px;
+      left: 156px;
+      bottom: 18px;
+      background: linear-gradient(145deg, rgba(255, 184, 106, 0.2), rgba(255, 111, 145, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform: rotate(45deg);
+      border-radius: 18px;
+    }
+
+    .robot-guide {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      width: min(340px, calc(100vw - 32px));
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      align-items: end;
+      pointer-events: none;
+    }
+
+    .robot-shell,
+    .robot-panel {
+      pointer-events: auto;
+    }
+
+    .robot-shell {
+      position: relative;
+      height: 168px;
+      perspective: 1200px;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35));
+      animation: robotFloat 4.8s ease-in-out infinite;
+    }
+
+    .robot-glow {
+      position: absolute;
+      inset: auto 18px 0 18px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(116, 216, 255, 0.28), transparent 70%);
+      transform: translateY(12px);
+    }
+
+    .robot-core {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+
+    .robot-head,
+    .robot-body,
+    .robot-arm,
+    .robot-leg,
+    .robot-antenna {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(160deg, rgba(118, 220, 255, 0.28), rgba(138, 125, 255, 0.12) 52%, rgba(255, 111, 145, 0.12));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .robot-head {
+      top: 4px;
+      left: 28px;
+      width: 58px;
+      height: 52px;
+      border-radius: 18px;
+      transform: rotateX(12deg) rotateY(-14deg);
+    }
+
+    .robot-face {
+      position: absolute;
+      inset: 12px 10px 10px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(3, 14, 26, 0.92), rgba(18, 25, 56, 0.8));
+      overflow: hidden;
+    }
+
+    .robot-eyes {
+      position: absolute;
+      inset: 12px 8px auto 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .robot-eyes span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #ffffff, var(--cyan));
+      box-shadow: 0 0 18px rgba(116, 216, 255, 0.8);
+      animation: blink 4s infinite;
+    }
+
+    .robot-mouth {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: 22px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      transform: translateX(-50%);
+      box-shadow: 0 0 14px rgba(255, 111, 145, 0.45);
+    }
+
+    .robot-body {
+      top: 62px;
+      left: 18px;
+      width: 80px;
+      height: 64px;
+      border-radius: 24px;
+      transform: rotateX(10deg) rotateY(-10deg);
+    }
+
+    .robot-chest {
+      position: absolute;
+      inset: 12px 14px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(116, 216, 255, 0.45), transparent 28%),
+        radial-gradient(circle at 70% 60%, rgba(255, 111, 145, 0.32), transparent 24%),
+        linear-gradient(180deg, rgba(9, 17, 38, 0.9), rgba(15, 24, 44, 0.76));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .robot-arm {
+      top: 74px;
+      width: 18px;
+      height: 54px;
+      border-radius: 999px;
+    }
+
+    .robot-arm.left {
+      left: 2px;
+      transform: rotate(24deg);
+      transform-origin: top center;
+    }
+
+    .robot-arm.right {
+      right: 2px;
+      transform: rotate(-22deg);
+      transform-origin: top center;
+      animation: robotWave 3.8s ease-in-out infinite;
+    }
+
+    .robot-leg {
+      top: 118px;
+      width: 18px;
+      height: 42px;
+      border-radius: 999px;
+    }
+
+    .robot-leg.left {
+      left: 34px;
+    }
+
+    .robot-leg.right {
+      left: 60px;
+    }
+
+    .robot-foot {
+      position: absolute;
+      bottom: -8px;
+      width: 28px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(255, 184, 106, 0.3), rgba(116, 216, 255, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .robot-leg.left .robot-foot {
+      left: -4px;
+    }
+
+    .robot-leg.right .robot-foot {
+      left: -6px;
+    }
+
+    .robot-antenna {
+      top: -8px;
+      width: 8px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(116, 216, 255, 0.18), rgba(255, 111, 145, 0.2));
+    }
+
+    .robot-antenna.left {
+      left: 40px;
+      transform: rotate(-10deg);
+    }
+
+    .robot-antenna.right {
+      left: 58px;
+      transform: rotate(12deg);
+    }
+
+    .robot-antenna::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff, var(--teal));
+      box-shadow: 0 0 18px rgba(51, 240, 210, 0.62);
+      transform: translateX(-50%);
+    }
+
+    .robot-panel {
+      position: relative;
+      padding: 16px 16px 14px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(25, 18, 55, 0.92), rgba(9, 18, 35, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(18px);
+    }
+
+    .robot-panel::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      bottom: 26px;
+      width: 24px;
+      height: 24px;
+      background: inherit;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transform: rotate(45deg);
+    }
+
+    .robot-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .robot-panel h3 {
+      margin: 6px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .robot-message {
+      min-height: 68px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.93rem;
+    }
+
+    .robot-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .robot-status {
+      font-size: 0.8rem;
+      color: var(--cyan);
+    }
+
+    .robot-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .robot-buttons button {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .robot-buttons button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(116, 216, 255, 0.28);
+      box-shadow: 0 0 20px rgba(116, 216, 255, 0.14);
+    }
+
+    @keyframes robotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes robotWave {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(-44deg); }
+    }
+
+    @keyframes blink {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.12); }
     }
 
     [data-reveal] {
@@ -870,6 +1394,7 @@
       .project-grid,
       .achievements-grid,
       .contact-grid,
+      .footer-grid,
       .impact-strip,
       .console-grid {
         grid-template-columns: 1fr;
@@ -896,7 +1421,8 @@
       .project-card,
       .achievement-card,
       .contact-card,
-      .floating-panel {
+      .floating-panel,
+      footer {
         padding: 20px;
       }
 
@@ -911,6 +1437,28 @@
 
       .console-top {
         flex-direction: column;
+      }
+
+      .footer-copy {
+        text-align: center;
+      }
+
+      .robot-guide {
+        right: 12px;
+        bottom: 12px;
+        grid-template-columns: 92px 1fr;
+      }
+
+      .robot-shell {
+        height: 148px;
+      }
+
+      .robot-panel h3 {
+        font-size: 1rem;
+      }
+
+      .robot-message {
+        min-height: 84px;
       }
     }
   </style>
@@ -1196,7 +1744,7 @@
       </div>
     </section>
 
-    <section id="projects" class="glass" data-reveal>
+    <section id="projects" class="glass project-shell" data-reveal>
       <div class="section-head">
         <div>
           <span class="section-kicker">Projects</span>
@@ -1274,9 +1822,15 @@
           </div>
         </article>
       </div>
+      <div class="deck-lights" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </section>
 
-    <section id="achievements" class="glass" data-reveal>
+    <section id="achievements" class="glass achievement-shell" data-reveal>
       <div class="section-head">
         <div>
           <span class="section-kicker">Achievements</span>
@@ -1309,9 +1863,15 @@
           <p>B.Tech CGPA 9.26 with a strong computer science foundation across DSA, operating systems, algorithms, OOP, and database systems.</p>
         </article>
       </div>
+      <div class="deck-lights" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </section>
 
-    <section id="contact" class="glass" data-reveal>
+    <section id="contact" class="glass contact-shell" data-reveal>
       <div class="section-head">
         <div>
           <span class="section-kicker">Contact</span>
@@ -1348,17 +1908,107 @@
           <p><strong>CodeChef:</strong> ayush1512</p>
         </article>
       </div>
+      <div class="deck-lights" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </section>
   </main>
 
   <footer class="shell">
-    Designed as a creative 3D portfolio shell using your resume data, with content blocks that are easy to customize later.
+    <div class="footer-grid">
+      <div class="footer-copy">
+        <h3>Built to leave an impression.</h3>
+        <p>
+          Designed as a cinematic 3D portfolio shell using your resume data, stronger project framing,
+          and a more dramatic visual system so the page still feels memorable after the first scroll.
+        </p>
+      </div>
+      <div class="footer-scene" aria-hidden="true">
+        <div class="footer-orbit"></div>
+        <div class="footer-ring"></div>
+        <div class="footer-cube"></div>
+        <div class="footer-diamond"></div>
+      </div>
+    </div>
   </footer>
+
+  <aside class="robot-guide" aria-label="Section guide">
+    <div class="robot-shell">
+      <div class="robot-glow"></div>
+      <div class="robot-core">
+        <div class="robot-antenna left"></div>
+        <div class="robot-antenna right"></div>
+        <div class="robot-head">
+          <div class="robot-face">
+            <div class="robot-eyes"><span></span><span></span></div>
+            <div class="robot-mouth"></div>
+          </div>
+        </div>
+        <div class="robot-body">
+          <div class="robot-chest"></div>
+        </div>
+        <div class="robot-arm left"></div>
+        <div class="robot-arm right"></div>
+        <div class="robot-leg left"><div class="robot-foot"></div></div>
+        <div class="robot-leg right"><div class="robot-foot"></div></div>
+      </div>
+    </div>
+    <div class="robot-panel">
+      <div class="robot-label">Guide Bot</div>
+      <h3 id="robot-section-title">Welcome Aboard</h3>
+      <p class="robot-message" id="robot-message">
+        I’ll help you move through the portfolio. Start with the story, then jump into experience and projects.
+      </p>
+      <div class="robot-controls">
+        <div class="robot-status" id="robot-status">Section 1 / 5</div>
+        <div class="robot-buttons">
+          <button type="button" id="robot-prev">Prev</button>
+          <button type="button" id="robot-next">Next</button>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <script>
     const root = document.documentElement;
     const tiltCard = document.getElementById("tilt-card");
     const reveals = document.querySelectorAll("[data-reveal]");
+    const guidedSections = [
+      {
+        id: "story",
+        title: "Origin Story",
+        message: "This is where I introduce Ayush as a systems-first engineer with strong academic depth and problem-solving instincts."
+      },
+      {
+        id: "experience",
+        title: "Mission Log",
+        message: "Here’s the production-heavy work: market data APIs, automation wins, platform stability, and measurable impact at D. E. Shaw."
+      },
+      {
+        id: "projects",
+        title: "Build Bay",
+        message: "These project cards are framed to feel more challenging, with stronger engineering language and clearer technical depth."
+      },
+      {
+        id: "achievements",
+        title: "Signal Boost",
+        message: "This section highlights competitive coding, certifications, and fast professional growth to strengthen the recruiter impression."
+      },
+      {
+        id: "contact",
+        title: "Docking Port",
+        message: "When they’re impressed, this is where they land. Keep these links real and polished when you finalize the portfolio."
+      }
+    ];
+    const robotTitle = document.getElementById("robot-section-title");
+    const robotMessage = document.getElementById("robot-message");
+    const robotStatus = document.getElementById("robot-status");
+    const robotPrev = document.getElementById("robot-prev");
+    const robotNext = document.getElementById("robot-next");
+    let activeSectionIndex = 0;
 
     window.addEventListener("pointermove", (event) => {
       root.style.setProperty("--pointer-x", event.clientX + "px");
@@ -1375,6 +2025,34 @@
         "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
     });
 
+    function setRobotSection(index) {
+      const safeIndex = Math.max(0, Math.min(index, guidedSections.length - 1));
+      activeSectionIndex = safeIndex;
+      const section = guidedSections[safeIndex];
+      if (robotTitle) robotTitle.textContent = section.title;
+      if (robotMessage) robotMessage.textContent = section.message;
+      if (robotStatus) robotStatus.textContent = "Section " + (safeIndex + 1) + " / " + guidedSections.length;
+      if (robotPrev) robotPrev.disabled = safeIndex === 0;
+      if (robotNext) robotNext.disabled = safeIndex === guidedSections.length - 1;
+    }
+
+    function goToSection(index) {
+      const safeIndex = Math.max(0, Math.min(index, guidedSections.length - 1));
+      const target = document.getElementById(guidedSections[safeIndex].id);
+      setRobotSection(safeIndex);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    if (robotPrev) {
+      robotPrev.addEventListener("click", () => goToSection(activeSectionIndex - 1));
+    }
+
+    if (robotNext) {
+      robotNext.addEventListener("click", () => goToSection(activeSectionIndex + 1));
+    }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1385,6 +2063,26 @@
     }, { threshold: 0.16 });
 
     reveals.forEach((item) => observer.observe(item));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const nextIndex = guidedSections.findIndex((section) => section.id === entry.target.id);
+        if (nextIndex !== -1) {
+          setRobotSection(nextIndex);
+        }
+      });
+    }, { threshold: 0.45 });
+
+    guidedSections.forEach((section, index) => {
+      const node = document.getElementById(section.id);
+      if (node) {
+        node.dataset.robotIndex = String(index);
+        sectionObserver.observe(node);
+      }
+    });
+
+    setRobotSection(0);
   </script>
 </body>
 </html>
