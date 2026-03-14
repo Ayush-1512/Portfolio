@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayush Shukla | Software Engineer</title>
+  <style>
+    :root {
+      --bg-1: #14091f;
+      --bg-2: #0a2135;
+      --panel: rgba(13, 17, 39, 0.78);
+      --panel-strong: rgba(15, 25, 52, 0.92);
+      --line: rgba(133, 228, 255, 0.18);
+      --cyan: #74d8ff;
+      --teal: #33f0d2;
+      --amber: #ffb86a;
+      --coral: #ff6f91;
+      --violet: #8a7dff;
+      --text: #f3fbff;
+      --muted: #9eb5c9;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.34);
+      --radius: 28px;
+      --max-width: 1220px;
+      --pointer-x: 50vw;
+      --pointer-y: 50vh;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255, 111, 145, 0.16), transparent 22%),
+        radial-gradient(circle at 84% 14%, rgba(116, 216, 255, 0.18), transparent 24%),
+        radial-gradient(circle at 48% 74%, rgba(255, 184, 106, 0.14), transparent 28%),
+        linear-gradient(150deg, #090612 0%, #10142d 32%, #0b2238 68%, #07131f 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.35;
+      transform: perspective(1000px) rotateX(74deg) translateY(-18vh);
+      transform-origin: top center;
+      mask-image: linear-gradient(to bottom, transparent, black 12%, black 70%, transparent);
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle 280px at var(--pointer-x) var(--pointer-y), rgba(116, 216, 255, 0.1), transparent 65%),
+        radial-gradient(circle 240px at calc(var(--pointer-x) - 15%) calc(var(--pointer-y) + 8%), rgba(255, 111, 145, 0.08), transparent 65%);
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 18px;
+      z-index: 40;
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 18, 29, 0.76);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #04111c;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      box-shadow: 0 12px 28px rgba(77, 246, 194, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    main {
+      padding: 34px 0 80px;
+    }
+
+    section {
+      margin-top: 30px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 120px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      perspective: 1500px;
+    }
+
+    .glass,
+    .hero-copy,
+    .hero-scene,
+    .floating-panel,
+    .xp-card,
+    .project-card,
+    .metric-card,
+    .achievement-card {
+      transform-style: preserve-3d;
+    }
+
+    .hero-copy {
+      position: relative;
+      overflow: hidden;
+      padding: 42px;
+      border-radius: 36px;
+      background: linear-gradient(180deg, rgba(10, 23, 37, 0.94), rgba(7, 17, 28, 0.78));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(138, 231, 255, 0.16), transparent 24%),
+        radial-gradient(circle at 82% 20%, rgba(255, 200, 116, 0.18), transparent 22%);
+      pointer-events: none;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 231, 255, 0.18);
+      background: rgba(138, 231, 255, 0.08);
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.76rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    .metric-value,
+    .scene-title,
+    .impact-number {
+      font-family: "Trebuchet MS", "Arial Narrow", sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      line-height: 0.93;
+    }
+
+    .gradient-line {
+      display: block;
+      color: var(--cyan);
+      text-shadow: 0 0 24px rgba(138, 231, 255, 0.22);
+    }
+
+    .hero-copy p {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      font-size: 1.05rem;
+      line-height: 1.78;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button,
+    .ghost-button {
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .button {
+      color: #07131e;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      box-shadow: 0 16px 34px rgba(77, 246, 194, 0.24);
+    }
+
+    .ghost-button {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .button:hover,
+    .ghost-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+    }
+
+    .impact-strip {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 2rem;
+      color: var(--amber);
+    }
+
+    .metric-label {
+      margin-top: 6px;
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hero-scene {
+      position: relative;
+      min-height: 680px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-scene::before,
+    .hero-scene::after {
+      content: "";
+      position: absolute;
+      border-radius: 28px;
+      filter: blur(0.2px);
+    }
+
+    .hero-scene::before {
+      width: 220px;
+      height: 220px;
+      top: 78px;
+      right: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(145deg, rgba(255, 111, 145, 0.12), rgba(116, 216, 255, 0.03));
+      transform: rotate(18deg) translateZ(-40px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-scene::after {
+      width: 160px;
+      height: 160px;
+      bottom: 88px;
+      left: 26px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 184, 106, 0.38), rgba(255, 184, 106, 0.06) 60%, transparent 72%);
+      transform: rotate(-12deg);
+    }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(138, 231, 255, 0.12);
+      animation: spin 16s linear infinite;
+    }
+
+    .orbit.one {
+      width: 520px;
+      height: 520px;
+    }
+
+    .orbit.two {
+      width: 400px;
+      height: 400px;
+      animation-direction: reverse;
+      animation-duration: 11s;
+    }
+
+    .orbit.three {
+      width: 620px;
+      height: 620px;
+      border-style: dashed;
+      border-color: rgba(138, 125, 255, 0.16);
+      animation-duration: 20s;
+    }
+
+    .signal {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, var(--cyan));
+      box-shadow: 0 0 22px rgba(138, 231, 255, 0.48);
+    }
+
+    .signal.one {
+      top: 72px;
+      left: 70px;
+    }
+
+    .signal.two {
+      right: 92px;
+      bottom: 94px;
+      background: radial-gradient(circle at 35% 35%, #fff5d3, var(--amber));
+      box-shadow: 0 0 22px rgba(255, 200, 116, 0.42);
+    }
+
+    .signal.three {
+      top: 110px;
+      right: 118px;
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle at 35% 35%, #f8f5ff, var(--violet));
+      box-shadow: 0 0 18px rgba(138, 125, 255, 0.42);
+    }
+
+    .shape-cluster {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .shape.hex {
+      width: 132px;
+      height: 132px;
+      top: 154px;
+      left: 32px;
+      background: linear-gradient(145deg, rgba(51, 240, 210, 0.16), rgba(116, 216, 255, 0.04));
+      clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+      transform: rotate(10deg);
+    }
+
+    .shape.ring {
+      width: 116px;
+      height: 116px;
+      right: 26px;
+      top: 240px;
+      border-radius: 50%;
+      border: 12px solid rgba(255, 111, 145, 0.12);
+      background: transparent;
+    }
+
+    .shape.prism {
+      width: 170px;
+      height: 110px;
+      bottom: 62px;
+      right: 46px;
+      background: linear-gradient(145deg, rgba(138, 125, 255, 0.18), rgba(255, 184, 106, 0.08));
+      clip-path: polygon(14% 0%, 100% 0%, 86% 100%, 0% 100%);
+      transform: rotate(-12deg);
+    }
+
+    .floating-panel {
+      position: absolute;
+      width: min(100%, 520px);
+      padding: 26px;
+      border-radius: 30px;
+      border: 1px solid rgba(138, 231, 255, 0.16);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .main-console {
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(12, 26, 42, 0.95), rgba(8, 18, 29, 0.86));
+      transform: rotateX(16deg) rotateY(-18deg);
+    }
+
+    .rear-console {
+      z-index: 1;
+      background: rgba(9, 19, 31, 0.56);
+      opacity: 0.6;
+      transform: translate(28px, -28px) rotateX(16deg) rotateY(-18deg) translateZ(-60px);
+    }
+
+    .micro-card {
+      position: absolute;
+      z-index: 2;
+      width: 180px;
+      padding: 14px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(22, 32, 61, 0.9), rgba(11, 19, 36, 0.76));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .micro-card.top {
+      top: 96px;
+      left: 12px;
+      transform: rotateX(18deg) rotateY(28deg);
+    }
+
+    .micro-card.bottom {
+      right: 14px;
+      bottom: 112px;
+      transform: rotateX(14deg) rotateY(-24deg);
+    }
+
+    .micro-card span {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .micro-card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.65rem;
+      color: var(--text);
+    }
+
+    .micro-card small {
+      display: block;
+      margin-top: 6px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .console-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 18px;
+    }
+
+    .scene-title {
+      margin: 0;
+      font-size: 1.95rem;
+    }
+
+    .scene-subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .status-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .console-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+
+    .grid-panel {
+      min-height: 220px;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .grid-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .wave-chart {
+      position: relative;
+      min-height: 160px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+
+    .wave-chart svg {
+      width: 100%;
+      height: 160px;
+      display: block;
+    }
+
+    .scan-list,
+    .skill-list,
+    .achievement-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .scan-line,
+    .skill-chip,
+    .achievement-pill {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .scan-line strong {
+      color: var(--amber);
+    }
+
+    .glass {
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 14px 0 0;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+    }
+
+    .section-head p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .story-grid,
+    .experience-grid,
+    .project-grid,
+    .achievements-grid,
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .story-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .story-panel p,
+    .xp-body p,
+    .project-card p,
+    .contact-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .mini-panel {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mini-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .experience-grid {
+      grid-template-columns: 0.94fr 1.06fr;
+    }
+
+    .control-tower {
+      display: grid;
+      gap: 16px;
+    }
+
+    .radar-panel {
+      position: relative;
+      min-height: 220px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at center, rgba(138, 231, 255, 0.12), transparent 48%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, 34px 34px, 34px 34px;
+      overflow: hidden;
+    }
+
+    .radar-panel::before,
+    .radar-panel::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .radar-panel::before {
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(138, 231, 255, 0.18);
+    }
+
+    .radar-panel::after {
+      width: 10px;
+      height: 10px;
+      background: var(--cyan);
+      box-shadow:
+        68px -48px 0 4px rgba(255, 200, 116, 0.9),
+        -58px 34px 0 4px rgba(255, 140, 120, 0.8),
+        10px 76px 0 4px rgba(77, 246, 194, 0.85);
+    }
+
+    .xp-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .xp-card,
+    .project-card,
+    .achievement-card,
+    .contact-card {
+      position: relative;
+      padding: 22px;
+      border-radius: 24px;
+      background: var(--panel-strong);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+
+    .xp-card:hover,
+    .project-card:hover,
+    .achievement-card:hover,
+    .contact-card:hover {
+      transform: translateY(-4px) rotateX(4deg);
+      border-color: rgba(138, 231, 255, 0.26);
+    }
+
+    .xp-head,
+    .project-head,
+    .contact-card {
+      position: relative;
+    }
+
+    .xp-date,
+    .project-kicker,
+    .card-kicker {
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .xp-title,
+    .project-card h3,
+    .achievement-card h3,
+    .contact-card h3 {
+      margin: 8px 0 0;
+      font-size: 1.28rem;
+    }
+
+    .xp-company,
+    .project-meta {
+      margin-top: 4px;
+      color: var(--cyan);
+      font-size: 0.95rem;
+    }
+
+    .impact-row,
+    .project-tags,
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .impact-number,
+    .project-tags span,
+    .contact-links span {
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.84rem;
+    }
+
+    .impact-number {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-card::before,
+    .achievement-card::before,
+    .contact-card::before {
+      content: "";
+      display: block;
+      width: 74px;
+      height: 5px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 24px 24px auto;
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 30%, rgba(116, 216, 255, 0.2), transparent 66%);
+      pointer-events: none;
+    }
+
+    .project-points {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .project-points span {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .achievements-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .achievement-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .contact-card strong {
+      color: var(--text);
+    }
+
+    footer {
+      padding: 34px 0 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 720ms ease, transform 720ms ease;
+    }
+
+    [data-reveal].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .story-grid,
+      .experience-grid,
+      .project-grid,
+      .achievements-grid,
+      .contact-grid,
+      .impact-strip,
+      .console-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-scene {
+        min-height: 580px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        position: static;
+        border-radius: 28px;
+      }
+
+      .hero-copy,
+      .glass,
+      .xp-card,
+      .project-card,
+      .achievement-card,
+      .contact-card,
+      .floating-panel {
+        padding: 20px;
+      }
+
+      .main-console,
+      .rear-console {
+        transform: none;
+      }
+
+      .hero-scene {
+        min-height: 520px;
+      }
+
+      .console-top {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">
+      <div class="brand-badge">AS</div>
+      <span>Ayush Shukla / Software Engineer</span>
+    </div>
+    <div class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy" data-reveal>
+        <span class="eyebrow">Realtime systems. Automation. Engineering depth.</span>
+        <h1>
+          Turning
+          <span class="gradient-line">market-scale complexity</span>
+          into reliable software.
+        </h1>
+        <p>
+          I’m Ayush Shukla, a software engineer currently working at D. E. Shaw. I build tools
+          around large-scale market data systems, improve internal reliability, and design
+          automation that saves real operational time. My sweet spot is where product thinking,
+          clean engineering, and system-level problem solving meet.
+        </p>
+        <div class="cta-row">
+          <a class="button" href="#experience">Explore Experience</a>
+          <a class="ghost-button" href="#contact">Contact Me</a>
+        </div>
+        <div class="impact-strip">
+          <div class="metric-card">
+            <span class="metric-value">95%</span>
+            <span class="metric-label">Manual effort reduced through query parsing and preprocessing</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">100+</span>
+            <span class="metric-label">Bugs found and resolved while evaluating 50+ internal tools</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">25%</span>
+            <span class="metric-label">Reduction in manual testing with performance and validation frameworks</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">2 yrs</span>
+            <span class="metric-label">Promoted to Senior Member Technical with Star Performer recognition</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scene" data-reveal>
+        <div class="orbit one">
+          <div class="signal one"></div>
+        </div>
+        <div class="orbit two">
+          <div class="signal two"></div>
+        </div>
+        <div class="orbit three">
+          <div class="signal three"></div>
+        </div>
+        <div class="shape-cluster" aria-hidden="true">
+          <div class="shape hex"></div>
+          <div class="shape ring"></div>
+          <div class="shape prism"></div>
+        </div>
+        <article class="micro-card top">
+          <span>Latency Wins</span>
+          <strong>20%</strong>
+          <small>Faster trader analysis with stats computation tooling.</small>
+        </article>
+        <article class="micro-card bottom">
+          <span>Coverage Gain</span>
+          <strong>50+</strong>
+          <small>Internal tools tested and hardened across workflows.</small>
+        </article>
+
+        <article class="floating-panel rear-console" aria-hidden="true"></article>
+
+        <article class="floating-panel main-console" id="tilt-card">
+          <div class="console-top">
+            <div>
+              <p class="scene-title">System Control Deck</p>
+              <p class="scene-subtitle">
+                A visual snapshot of how I work: production-focused, metrics-driven, and tuned
+                for stability in high-value workflows.
+              </p>
+            </div>
+            <span class="status-pill">Live signal: shipping</span>
+          </div>
+
+          <div class="console-grid">
+            <div class="grid-panel">
+              <h3>Impact Wave</h3>
+              <div class="wave-chart">
+                <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lineGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#8ae7ff"></stop>
+                      <stop offset="100%" stop-color="#4df6c2"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 126 C34 102, 56 34, 96 48 S160 128, 210 92 S286 18, 334 48 S380 112, 400 74"
+                    fill="none" stroke="url(#lineGlow)" stroke-width="5" stroke-linecap="round"></path>
+                  <path d="M0 146 L0 126 C34 102, 56 34, 96 48 S160 128, 210 92 S286 18, 334 48 S380 112, 400 74 L400 160 L0 160 Z"
+                    fill="rgba(138, 231, 255, 0.12)"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="grid-panel">
+              <h3>Core Stack</h3>
+              <div class="skill-list">
+                <div class="skill-chip">Python / Java / SQL / C / C++</div>
+                <div class="skill-chip">Node.js / JavaScript / HTML / CSS</div>
+                <div class="skill-chip">Performance Testing / Validation</div>
+                <div class="skill-chip">DSA / Systems / Reliability</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scan-list">
+            <div class="scan-line"><strong>Current Focus:</strong> Market data APIs, internal tooling, and operational resilience</div>
+            <div class="scan-line"><strong>Background:</strong> B.Tech CSE, SRM Institute of Science and Technology, CGPA 9.26</div>
+            <div class="scan-line"><strong>Extra Signal:</strong> DSA mentor, competitive coding achievements, strong problem-solving base</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="glass" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Story</span>
+          <h2>An engineer shaped by systems and problem solving.</h2>
+        </div>
+        <p>
+          This portfolio is built around your resume details, but the structure still stays easy
+          to edit if you want to adjust tone, reorder sections, or plug in stronger project links later.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-panel">
+          <p>
+            My career started with a strong foundation in computer science, competitive coding, and
+            structured problem solving. That foundation now shows up in the way I approach production
+            engineering: identify friction, simplify hard workflows, and build tools that remove repeated
+            manual effort.
+          </p>
+          <p>
+            At D. E. Shaw, I’ve been working close to the heart of market data systems, helping teams
+            deal with large-scale tables like quotes, trades, and order books. The work is technical,
+            detail-heavy, and reliability-sensitive, which suits me well. I enjoy translating complex
+            domain needs into clear tools, strong validations, and practical engineering wins.
+          </p>
+          <p>
+            Outside direct product work, I’ve also spent time mentoring in data structures and algorithms,
+            conducting interviews, and helping learners get interview-ready. That mix of engineering depth
+            and teaching has made me comfortable breaking down complexity for both machines and humans.
+          </p>
+        </div>
+
+        <div class="side-stack">
+          <div class="mini-panel">
+            <h3>Education</h3>
+            <p>SRM Institute of Science and Technology</p>
+            <p>B.Tech in Computer Science, 2018-2022</p>
+            <p>CGPA: 9.26</p>
+          </div>
+          <div class="mini-panel">
+            <h3>Coursework</h3>
+            <div class="achievement-list">
+              <div class="achievement-pill">Data Structures</div>
+              <div class="achievement-pill">Operating Systems</div>
+              <div class="achievement-pill">Algorithm Design and Analysis</div>
+              <div class="achievement-pill">OOP</div>
+              <div class="achievement-pill">DBMS</div>
+            </div>
+          </div>
+          <div class="mini-panel">
+            <h3>Profiles</h3>
+            <div class="achievement-list">
+              <div class="achievement-pill">CodeChef: ayush1512</div>
+              <div class="achievement-pill">GitHub: Ayush-1512</div>
+              <div class="achievement-pill">LinkedIn: ayushshukla1215</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="glass" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Experience</span>
+          <h2>Production work with measurable impact.</h2>
+        </div>
+        <p>
+          The layout here leans into a control-room feel to match your market-data and systems-heavy profile.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+        <div class="control-tower">
+          <div class="radar-panel"></div>
+          <div class="mini-panel">
+            <h3>What defines the work</h3>
+            <div class="achievement-list">
+              <div class="achievement-pill">Large-scale data APIs</div>
+              <div class="achievement-pill">Automation and preprocessing</div>
+              <div class="achievement-pill">Performance testing frameworks</div>
+              <div class="achievement-pill">Validation and internal tooling</div>
+              <div class="achievement-pill">System reliability improvements</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="xp-list">
+          <article class="xp-card">
+            <div class="xp-head">
+              <div class="xp-date">July 2022 - Present</div>
+              <h3 class="xp-title">Senior Member Technical</h3>
+              <div class="xp-company">D. E. Shaw</div>
+            </div>
+            <div class="xp-body">
+              <p>
+                Part of the Market Data team, working on APIs that serve large-scale tables such as
+                quotes, trades, and order books while improving reliability for internal users.
+              </p>
+            </div>
+            <div class="impact-row">
+              <span class="impact-number">95% less manual effort</span>
+              <span class="impact-number">100+ bugs resolved</span>
+              <span class="impact-number">50+ tools evaluated</span>
+              <span class="impact-number">20% faster trader analysis</span>
+            </div>
+          </article>
+
+          <article class="xp-card">
+            <div class="xp-head">
+              <div class="xp-date">Feb 2022 - June 2022</div>
+              <h3 class="xp-title">Member Technical Intern</h3>
+              <div class="xp-company">D. E. Shaw</div>
+            </div>
+            <div class="xp-body">
+              <p>
+                Built tooling to identify unique production queries missing from automation coverage and
+                strengthened the robustness of internal tools and scripts through focused testing work.
+              </p>
+            </div>
+            <div class="impact-row">
+              <span class="impact-number">Automation gap detection</span>
+              <span class="impact-number">Internal tool testing</span>
+              <span class="impact-number">Reliability improvements</span>
+            </div>
+          </article>
+
+          <article class="xp-card">
+            <div class="xp-head">
+              <div class="xp-date">Jan 2022 - March 2022</div>
+              <h3 class="xp-title">Problem Solving and DSA Mentor</h3>
+              <div class="xp-company">AccioJob</div>
+            </div>
+            <div class="xp-body">
+              <p>
+                Recognized as one of the highest-rated mentors and conducted 100+ student interviews,
+                helping learners improve interview readiness and problem-solving confidence.
+              </p>
+            </div>
+            <div class="impact-row">
+              <span class="impact-number">100+ interviews</span>
+              <span class="impact-number">9+/10 mentor rating</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="glass" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Projects</span>
+          <h2>Early builds that show breadth.</h2>
+        </div>
+        <p>
+          I used the project data from your resume and reframed it into stronger portfolio cards. You can swap these for newer work later.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-kicker">Web App</div>
+          <h3>Covid Tracker</h3>
+          <div class="project-meta">Country-level case tracking platform</div>
+          <p>
+            Designed a country-level pandemic intelligence dashboard that aggregated API data, normalized
+            inconsistent responses, and rendered high-signal views for daily trends, regional comparisons,
+            and historical case movement.
+          </p>
+          <div class="project-points">
+            <span>Built dynamic client-side filtering, reusable UI rendering logic, and API-driven routing flows with Node.js.</span>
+            <span>Handled asynchronous fetching, loading states, and data transformation so the interface remained readable under noisy real-world inputs.</span>
+            <span>Framed as a data visualization product instead of a static tracker, with emphasis on clarity, responsiveness, and state management.</span>
+          </div>
+          <div class="project-tags">
+            <span>JavaScript</span>
+            <span>Node.js</span>
+            <span>API Integration</span>
+            <span>Data Visualization</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-kicker">Machine Learning</div>
+          <h3>Covid-19 Detection</h3>
+          <div class="project-meta">X-ray classification with CNN</div>
+          <p>
+            Built an end-to-end medical imaging classification pipeline that used chest X-ray inputs,
+            CNN-based feature extraction, and tuned training workflows to separate Covid-positive and
+            non-Covid cases with a cleaner experimentation loop.
+          </p>
+          <div class="project-points">
+            <span>Structured the model around multiple convolution layers, dense classification stages, and Adam-based optimization.</span>
+            <span>Worked through dataset preparation, image preprocessing, and model iteration to improve signal quality on limited training data.</span>
+            <span>Packaged the project as an applied ML system rather than just a notebook experiment, highlighting architecture choices and inference outcomes.</span>
+          </div>
+          <div class="project-tags">
+            <span>Python</span>
+            <span>Keras</span>
+            <span>CNN</span>
+            <span>Deep Learning Pipeline</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-kicker">Portfolio Highlight</div>
+          <h3>Market Data Tooling</h3>
+          <div class="project-meta">Resume-based featured work</div>
+          <p>
+            Reframed from your resume into a flagship systems project: a high-pressure internal tooling
+            ecosystem focused on parsing trader queries, widening automation coverage, validating outputs,
+            and reducing production risk around market data workflows.
+          </p>
+          <div class="project-points">
+            <span>Combined parsing logic, preprocessing, and validation layers to reduce manual operations by 95% and push issue rates close to zero.</span>
+            <span>Extended the platform with performance testing frameworks and stats computation workflows that accelerated analysis for trading teams.</span>
+            <span>Best presented as platform engineering with reliability ownership, not just a single script or utility.</span>
+          </div>
+          <div class="project-tags">
+            <span>Python</span>
+            <span>Java</span>
+            <span>SQL</span>
+            <span>Platform Reliability</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements" class="glass" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Achievements</span>
+          <h2>Proof of range beyond day-to-day work.</h2>
+        </div>
+        <p>
+          Competitive coding, academic consistency, and certifications add a strong signal to your engineering profile.
+        </p>
+      </div>
+
+      <div class="achievements-grid">
+        <article class="achievement-card">
+          <div class="card-kicker">Competitive Coding</div>
+          <h3>Strong contest performance</h3>
+          <p>Google Kickstart Round F AIR 355, Uber Hacktag rank under 150 among 24,000+ participants, and CodeChef July Long Challenge global rank 469.</p>
+        </article>
+        <article class="achievement-card">
+          <div class="card-kicker">Recognition</div>
+          <h3>Rapid professional growth</h3>
+          <p>Recognized as a Star Performer and promoted to Senior Member Technical within two years for high-impact delivery and technical leadership.</p>
+        </article>
+        <article class="achievement-card">
+          <div class="card-kicker">Certifications</div>
+          <h3>NPTEL credentials</h3>
+          <p>C language certified with Silver, C++ certified with Silver, and DBMS certified with Elite.</p>
+        </article>
+        <article class="achievement-card">
+          <div class="card-kicker">Academic Base</div>
+          <h3>Consistent academic record</h3>
+          <p>B.Tech CGPA 9.26 with a strong computer science foundation across DSA, operating systems, algorithms, OOP, and database systems.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="glass" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Contact</span>
+          <h2>Open for ambitious engineering work.</h2>
+        </div>
+        <p>
+          I used the contact details from your resume here so the page already feels personal.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>Let’s connect</h3>
+          <p>
+            If you want, I can still take this one step further and add your real GitHub links,
+            LinkedIn URLs, downloadable resume button, or convert the whole thing into React with
+            actual Three.js objects.
+          </p>
+          <div class="contact-links">
+            <span>Software Engineer</span>
+            <span>Python</span>
+            <span>Java</span>
+            <span>Market Data Systems</span>
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <div class="card-kicker">Direct Signal</div>
+          <h3>Profile Coordinates</h3>
+          <p><strong>Email:</strong> ayushshukla015@gmail.com</p>
+          <p><strong>Phone:</strong> 7355592139</p>
+          <p><strong>GitHub:</strong> Ayush-1512</p>
+          <p><strong>LinkedIn:</strong> ayushshukla1215</p>
+          <p><strong>CodeChef:</strong> ayush1512</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    Designed as a creative 3D portfolio shell using your resume data, with content blocks that are easy to customize later.
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const tiltCard = document.getElementById("tilt-card");
+    const reveals = document.querySelectorAll("[data-reveal]");
+
+    window.addEventListener("pointermove", (event) => {
+      root.style.setProperty("--pointer-x", event.clientX + "px");
+      root.style.setProperty("--pointer-y", event.clientY + "px");
+
+      if (!tiltCard) return;
+
+      const rect = tiltCard.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const rotateY = ((event.clientX - centerX) / rect.width) * 16;
+      const rotateX = ((centerY - event.clientY) / rect.height) * 12;
+      tiltCard.style.transform =
+        "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    reveals.forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
